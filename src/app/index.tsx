@@ -1,17 +1,32 @@
-import { Text, View, StyleSheet } from "react-native";
+import { StyleSheet, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function Index() {
+export default function HomeScreen() {
   return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
+    <SafeAreaView style={styles.container} edges={["left", "right"]}>
+      <View style={styles.searchBox}>
+        <TextInput 
+          placeholder="Search"
+        />
+      </View>
+      {/* <Text>Hello World</Text> */}
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    paddingHorizontal: 14,
+    paddingTop: 0
+    // justifyContent: "center",
+    // flexDirection: "row",
+    // alignItems: "center",
+    // color: "white",
   },
+  searchBox: {
+    borderRadius: 12,
+    backgroundColor: "#F2F2F2",
+    paddingLeft: 10,
+  }
 });
