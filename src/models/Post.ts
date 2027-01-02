@@ -9,4 +9,13 @@ export type Post = {
   images?: Photo[]; // set when a post has its own list of photos
   caption: string;
   visibility?: Visibility; // public when not set
+  createdAt: number;
+  location?: string;
+};
+
+export type DraftStatus = "draft" | "waiting" | "failed";
+
+export type Draft = Post & {
+  status: DraftStatus;
+  updatedAt: number;
 };

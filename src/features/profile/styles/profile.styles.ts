@@ -2,9 +2,16 @@ import { StyleSheet } from "react-native";
 import { colors } from "@/theme/colors";
 
 export const styles = StyleSheet.create({
+  coverWrap: {
+    marginHorizontal: -14, // the cover has no side padding
+  },
   cover: {
     width: "100%",
     height: 200,
+    borderRadius: 10,
+  },
+  list: {
+    paddingHorizontal: 14, // same sides as Home
   },
   roundButton: {
     width: 36,
@@ -16,7 +23,6 @@ export const styles = StyleSheet.create({
   },
   info: {
     alignItems: "center", // centers the avatar and text
-    paddingHorizontal: 14,
   },
   avatar: {
     width: 96,
@@ -53,7 +59,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    padding: 14,
+    paddingVertical: 14,
   },
   chip: {
     paddingHorizontal: 14,

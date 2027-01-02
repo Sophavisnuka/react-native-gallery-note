@@ -1,13 +1,19 @@
 import * as ImagePicker from "expo-image-picker";
-import { router, useFocusEffect } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useState } from "react";
-import { Alert, BackHandler } from "react-native";
-import { publishPost, saveDraft } from "@/data/postStore";
-import type { Post, Visibility } from "@/models/Post";
+import { Alert, BackHandler, Image } from "react-native";
+import { getDraft, publishPost, saveDraft } from "@/data/postStore";
+import type { Photo, Post, Visibility } from "@/models/Post";
 
 export const MAX_PHOTOS = 15;
 
+// Bundled photos are numbers; the post screen works with URIs.
+const uriOf = (photo: Photo) =>
+  typeof photo === "number" ? Image.resolveAssetSource(photo)!.uri : (photo as { uri: string }).uri;
+
 export function usePost() {
+  const { draftId } = useLocalSearchParams<{ draftId?: string }>();
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [step, setStep] = useState<"library" | "camera" | "details">("library");
   const [selected, setSelected] = useState<string[]>([]);
   const [preview, setPreview] = useState<string | null>(null);
@@ -66,6 +72,7 @@ export function usePost() {
     setCaptured([]);
     setCaption("");
     setVisibility("public");
+    setEditingId(null);
   };
 
   const close = () => {
@@ -75,7 +82,9 @@ export function usePost() {
 
   const buildPost = (): Post => {
     const images = selected.map((uri) => ({ uri }));
-    return { id: Date.now().toString(), image: images[0], images, caption: caption.trim(), visibility };
+    const now = Date.now();
+    const id = editingId ?? now.toString();
+    return { id, image: images[0], images, caption: caption.trim(), visibility, createdAt: now };
   };
 
   const publish = () => {
@@ -85,10 +94,28 @@ export function usePost() {
   };
 
   const saveToDrafts = () => {
-    saveDraft(buildPost());
+    saveDraft({ ...buildPost(), status: "draft", updatedAt: Date.now() });
     reset();
     router.navigate("/draft");
   };
+
+  // "Edit" on the Drafts screen opens this screen with the draft to load.
+  useFocusEffect(
+    useCallback(() => {
+      if (!draftId) return;
+      router.setParams({ draftId: undefined });
+      const draft = getDraft(draftId);
+      if (!draft) return;
+      const uris = (draft.images ?? [draft.image]).map(uriOf);
+      setEditingId(draft.id);
+      setCaptured(uris);
+      setSelected(uris);
+      setPreview(uris[0] ?? null);
+      setCaption(draft.caption);
+      setVisibility(draft.visibility ?? "public");
+      setStep("details");
+    }, [draftId]),
+  );
 
   // Android back button goes to the previous step instead of leaving the screen.
   useFocusEffect(

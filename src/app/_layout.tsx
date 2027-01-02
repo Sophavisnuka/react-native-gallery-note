@@ -46,6 +46,7 @@ export default function Layout() {
         name="gallery"
         options={{
           title: "Gallery",
+          headerShown: false, // the screen has its own title
           tabBarIcon: ({ color, focused }) => (
             <Ionicons name={focused ? "grid" : "grid-outline"} size={22} color={color as string} />
           ),
@@ -68,6 +69,7 @@ export default function Layout() {
         name="draft"
         options={{
           title: "Drafts",
+          headerShown: false, // the screen has its own title
           tabBarIcon: ({ color, focused }) => (
             <Ionicons name={focused ? "albums" : "albums-outline"} size={22} color={color as string} />
           ),

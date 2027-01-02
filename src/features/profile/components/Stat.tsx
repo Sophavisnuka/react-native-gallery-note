@@ -1,5 +1,5 @@
 import { Text, View } from "react-native";
-import { styles } from "@/styles/stat.styles";
+import { styles } from "@/features/profile/styles/stat.styles";
 
 export function Stat({ value, label }: { value: number; label: string }) {
   return (

@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image, ImageSource } from "expo-image";
 import { Pressable, Text, View } from "react-native";
 import { PhotoPager } from "@/components/PhotoPager";
-import { styles } from "@/styles/postCard.styles";
+import { styles } from "@/features/home/styles/postCard.styles";
 import { colors } from "@/theme/colors";
 
 type PostCardProps = {

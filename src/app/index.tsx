@@ -1,30 +1,5 @@
-import { FlatList } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { PostCard } from "@/components/PostCard";
-import { styles } from "@/features/home/home.styles";
-import { useHome } from "@/features/home/useHome";
+import { HomeScreen } from "@/features/home/ui/HomeScreen";
 
-export default function HomeScreen() {
-  const { user, posts, liked, toggleLike } = useHome();
-
-  return (
-    <SafeAreaView style={styles.container} edges={["left", "right"]}>
-      <FlatList
-        data={posts}
-        keyExtractor={(item) => item.id}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <PostCard
-            avatar={user.avatar}
-            name={user.name}
-            subtitle={user.location}
-            images={item.images ?? [item.image]}
-            caption={item.caption}
-            liked={!!liked[item.id]}
-            onToggleLike={() => toggleLike(item.id)}
-          />
-        )}
-      />
-    </SafeAreaView>
-  );
+export default function Home() {
+  return <HomeScreen />;
 }
